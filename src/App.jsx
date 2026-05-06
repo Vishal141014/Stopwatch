@@ -106,12 +106,12 @@ const App = () => {
   };
 
   return (
-    <div className="flex flex-col bg-zinc-950 h-screen w-full items-center justify-center gap-4 text-white">
+    <div className="flex flex-col bg-zinc-950 min-h-screen w-full items-center justify-center gap-3 sm:gap-4 text-white px-4 py-6">
       
-      <div className="text-3xl">
+      <div className="text-lg sm:text-2xl md:text-3xl w-full sm:w-auto">
         <h2>Hour</h2>
         <input
-          className="border border-gray-300 rounded-md px-2 py-1 text-emerald-400"
+          className="border border-gray-300 rounded-md px-2 py-2 sm:px-3 sm:py-2 text-emerald-400 w-full sm:w-auto text-base"
           type="number"
           value={hour}
           onChange={(e) => setHour(e.target.value)}
@@ -119,10 +119,10 @@ const App = () => {
         />
       </div>
 
-      <div className="text-3xl">
+      <div className="text-lg sm:text-2xl md:text-3xl w-full sm:w-auto">
         <h2>Minutes</h2>
         <input
-          className="border border-gray-300 rounded-md px-2 py-1 text-emerald-400"
+          className="border border-gray-300 rounded-md px-2 py-2 sm:px-3 sm:py-2 text-emerald-400 w-full sm:w-auto text-base"
           type="number"
           value={minutes}
           onChange={(e) => setMinutes(e.target.value)}
@@ -130,10 +130,10 @@ const App = () => {
         />
       </div>
 
-      <div className="text-3xl">
+      <div className="text-lg sm:text-2xl md:text-3xl w-full sm:w-auto">
         <h2>Seconds</h2>
         <input
-          className="border border-gray-300 rounded-md px-2 py-1 text-emerald-400"
+          className="border border-gray-300 rounded-md px-2 py-2 sm:px-3 sm:py-2 text-emerald-400 w-full sm:w-auto text-base"
           type="number"
           value={seconds}
           onChange={(e) => setSeconds(e.target.value)}
@@ -141,30 +141,30 @@ const App = () => {
         />
       </div>
 
-      <div className="flex gap-5">
+      <div className="flex flex-col sm:flex-row gap-2 sm:gap-5 w-full sm:w-auto">
         <button
-          className="bg-green-500 px-4 py-2 rounded-md active:scale-90 cursor-pointer"
+          className="bg-green-500 px-4 py-2 sm:px-4 sm:py-2 rounded-md active:scale-90 cursor-pointer text-sm sm:text-base font-semibold hover:bg-green-600 transition"
           onClick={startTimer}
         >
           Start
         </button>
 
         <button
-          className="bg-amber-500 px-4 py-2 rounded-md active:scale-90 cursor-pointer"
+          className="bg-amber-500 px-4 py-2 sm:px-4 sm:py-2 rounded-md active:scale-90 cursor-pointer text-sm sm:text-base font-semibold hover:bg-amber-600 transition"
           onClick={isRunning ? pauseTimer : resumeTimer}
         >
           {isRunning ? "Pause" : "Resume"}
         </button>
 
         <button
-          className="bg-red-500 px-4 py-2 rounded-md active:scale-90 cursor-pointer"
+          className="bg-red-500 px-4 py-2 sm:px-4 sm:py-2 rounded-md active:scale-90 cursor-pointer text-sm sm:text-base font-semibold hover:bg-red-600 transition"
           onClick={resetTimer}
         >
           Reset
         </button>
       </div>
 
-      <h1 className="text-5xl">
+      <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mt-4">
         {formatTime(remainingTime)}
       </h1>
     </div>
